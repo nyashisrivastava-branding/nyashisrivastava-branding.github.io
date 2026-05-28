@@ -1153,6 +1153,130 @@ nav.scrolled {
   .ig-section { padding: 80px 28px; }
 }
 
+/* ── PERSONAL PROJECTS ── */
+.pers-section {
+background: linear-gradient(180deg, var(--cream) 0%, var(--peach-2) 100%);
+padding: 120px 64px;
+position: relative;
+}
+.pers-section::before {
+content: '✦';
+position: absolute;
+top: 60px; right: 64px;
+font-family: 'Caveat', cursive;
+font-size: 48px;
+color: var(--rose-deep);
+opacity: .35;
+transform: rotate(15deg);
+}
+.pers-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 26px;
+margin-top: 24px;
+}
+.pers-card {
+background: var(--paper);
+border-radius: 4px;
+padding: 14px 14px 28px;
+position: relative;
+box-shadow: 0 6px 22px rgba(58, 36, 26, 0.12);
+transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s;
+display: flex; flex-direction: column;
+}
+.pers-card:nth-child(1) { transform: rotate(-2deg); }
+.pers-card:nth-child(2) { transform: rotate(1.4deg); }
+.pers-card:nth-child(3) { transform: rotate(-.8deg); }
+.pers-card:nth-child(4) { transform: rotate(1.8deg); }
+.pers-card::before {
+content: '';
+position: absolute; top: -13px; left: 35%;
+width: 90px; height: 24px;
+background: var(--tape-pink);
+transform: rotate(-3deg);
+box-shadow: 0 2px 3px rgba(58, 36, 26, 0.1);
+}
+.pers-card:nth-child(2n)::before { background: var(--tape); left: 45%; }
+.pers-card:hover {
+transform: rotate(0) translateY(-10px) scale(1.03) !important;
+box-shadow: 0 22px 46px rgba(58, 36, 26, 0.22);
+z-index: 5;
+}
+.pers-img {
+width: 100%;
+aspect-ratio: 1 / 1;
+border-radius: 3px;
+display: flex; align-items: center; justify-content: center;
+margin-bottom: 18px;
+overflow: hidden;
+}
+.pers-card:nth-child(1) .pers-img { background: linear-gradient(135deg, var(--peach), var(--rose-soft)); }
+.pers-card:nth-child(2) .pers-img { background: linear-gradient(135deg, var(--butter), var(--peach-2)); }
+.pers-card:nth-child(3) .pers-img { background: linear-gradient(135deg, var(--mint), var(--peach-2)); }
+.pers-card:nth-child(4) .pers-img { background: linear-gradient(135deg, var(--lilac), var(--rose-soft)); }
+.pers-img img {
+width: 100%; height: 100%; object-fit: cover;
+}
+.pers-emoji {
+font-size: 56px;
+filter: drop-shadow(0 3px 5px rgba(58,36,26,0.18));
+}
+.pers-tag {
+font-family: 'Caveat', cursive;
+font-size: 18px; color: var(--rose-deep);
+padding: 0 6px;
+margin-bottom: 4px;
+}
+.pers-title {
+font-family: 'Fraunces', serif;
+font-size: 20px; font-weight: 700;
+line-height: 1.2;
+color: var(--espresso);
+padding: 0 6px;
+margin-bottom: 8px;
+}
+.pers-desc {
+font-size: 13px; opacity: .72;
+line-height: 1.6;
+padding: 0 6px;
+margin-bottom: 14px;
+flex: 1;
+}
+.pers-disclaimer {
+  font-size: 10.5px;
+  line-height: 1.45;
+  opacity: .55;
+  padding: 0 6px;
+  margin: 0 0 14px;
+  font-style: italic;
+}
+.pers-link {
+display: inline-flex; align-items: center; gap: 6px;
+margin: 0 6px;
+align-self: flex-start;
+font-family: 'DM Sans', sans-serif;
+font-size: 12.5px; font-weight: 600;
+color: var(--cream);
+background: var(--espresso);
+text-decoration: none;
+padding: 8px 16px;
+border-radius: 100px;
+transition: transform .2s, background .2s;
+}
+.pers-link:hover {
+background: var(--rose-deep);
+transform: translate(-2px, -2px);
+}
+@media (max-width: 1024px) {
+.pers-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+.pers-grid { grid-template-columns: 1fr; }
+.pers-section { padding: 80px 28px; }
+}
+
+
+
 /* ── TAKE WHAT YOU NEED strip ── */
 .take-strip {
   background: var(--paper);
@@ -1187,7 +1311,7 @@ nav.scrolled {
   display: flex; justify-content: center;
   gap: 0; flex-wrap: wrap;
 }
-.tab-strip {
+/* .tab-strip {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   padding: 36px 14px 18px;
@@ -1198,6 +1322,20 @@ nav.scrolled {
   color: var(--espresso);
   transition: transform .25s, background .25s;
   cursor: pointer;
+} */
+.tab-strip {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 52px 22px 26px;
+  background: var(--cream-2);
+  border-left: 2px dashed var(--rose-deep);
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--espresso);
+  transition: transform .25s, background .25s;
+  cursor: pointer;
+  min-height: 210px;
 }
 .tab-strip:first-child { border-left: none; }
 .tab-strip:nth-child(2n) { background: var(--peach-2); }
@@ -1815,9 +1953,9 @@ nav.scrolled {
      ═══════════════════════════════════════════════════════════════════ -->
 <section id="instagram" class="section ig-section">
   <div class="ig-head">
-    <p class="s-label">featured on instagram</p>
+    <p class="s-label">featured work on instagram</p>
     <h2 class="s-title">
-      <span class="italic">@lifeatinnovaccer</span><br>
+      <!-- <span class="italic">@lifeatinnovaccer</span><br> -->
       the <span class="underline">feed</span> I built.
     </h2>
     <p class="ig-sub">
@@ -1940,6 +2078,49 @@ nav.scrolled {
 </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════════════════════
+✏️ EDIT ZONE: PERSONAL PROJECTS
+═══════════════════════════════════════════════════════════════════ -->
+<section id="personal" class="section pers-section">
+  <p class="s-label">when i'm not at work</p>
+  <h2 class="s-title">A few things I make<br>just for <span class="italic">me.</span></h2>
+
+  <div class="pers-grid">
+
+    <!-- ── PERSONAL PROJECT 1 ── -->
+    <div class="pers-card fi">
+      <div class="pers-img">
+        <img
+          src="https://drive.google.com/thumbnail?id=1Ykd_ooCO6tqROWNdf3u2ffK1SEVUrA69&sz=w1000"
+          alt="MARS: Shade that loves your skin project preview"
+        >
+      </div>
+
+      <p class="pers-tag">concept campaign</p>
+      <h3 class="pers-title">MARS: Shade that loves your skin</h3>
+      <p class="pers-desc">
+        A personal beauty-brand concept exploring colour, confidence, and skin-first storytelling through a warm campaign visual.
+      </p>
+
+      <p class="pers-disclaimer">
+        Disclaimer: This is a conceptual, self-initiated project created strictly for educational and portfolio demonstration purposes. I am not affiliated with, endorsed by, or hired by Mars. All trademarks, logos, and brand assets belong to their respective owners.
+      </p>
+
+      <a
+        href="https://drive.google.com/file/d/1Ykd_ooCO6tqROWNdf3u2ffK1SEVUrA69/view?usp=sharing"
+        target="_blank"
+        rel="noopener"
+        class="pers-link"
+      >
+        ↗ view project
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
 <!-- IG VIDEO LIGHTBOX -->
 <!-- <div class="ig-lightbox" id="igLightbox" onclick="closeIgLightbox(event)">
   <button class="ig-lb-close" onclick="closeIgLightbox()" aria-label="Close">✕</button>
@@ -1975,7 +2156,7 @@ nav.scrolled {
 </div>
 
 <!-- ─── PROCESS ─── -->
-<section id="process" class="section">
+<!-- <section id="process" class="section">
   <p class="s-label">how i work</p>
   <h2 class="s-title">Method behind<br>the <span class="italic">magic.</span></h2>
 
@@ -2001,7 +2182,7 @@ nav.scrolled {
       <p class="proc-b">Every campaign analyzed. Impressions, feedback scores, pipeline impact. Document what worked, sharpen the next one.</p>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ─── SPECIAL PROJECTS ─── -->
 <section id="special" class="section">
@@ -2036,7 +2217,7 @@ nav.scrolled {
 </section>
 
 <!-- ─── GROWTH ─── -->
-<section id="growth" class="section">
+<!-- <section id="growth" class="section">
   <p class="s-label">growth mindset</p>
   <h2 class="s-title">What every project<br>taught <span class="italic">me.</span></h2>
 
@@ -2072,7 +2253,7 @@ nav.scrolled {
       <p class="grow-b">Managing vendor delays, attendee drop-offs, and last-minute changes under tight deadlines without compromising quality.</p>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ─── CONTACT ─── -->
 <section id="contact">
